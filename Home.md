@@ -33,6 +33,55 @@ new Vue({
   render: h => h(App)
 })
 ```
+**App.vue** minimal version
+```vue
+<template>
+  <div id="app">
+    <h1>{{ msg }}</h1>
+    <p>lattitude: {{ markerlat }}</p>
+    <p>longitude: {{ markerlng }}</p>
+    <gmap-map
+    class="map-google"
+      :center="{lat:10.0, lng:10.0}"
+      :zoom="2"
+      style="width: 100%; height: 800px"
+    >
+      <gmap-marker
+          :key="0"
+          :position="getCoords"
+          :clickable="true"
+          :draggable="true"
+          @dragend="getMarkerPosition($event.latLng)"
+        ></gmap-marker>
+    </gmap-map>
+  </div>
+</template>
+
+<script>
+export default {
+  name: 'app',
+  data () {
+    return {
+      msg: 'Get marker coords',
+      markerlat: 10,
+      markerlng: 10
+    }
+  },
+  methods: {
+    getMarkerPosition(dt) {
+      console.log(`lattitude: ${dt.lat()} | longitude: ${dt.lng()}`);
+      this.markerlat = dt.lat();
+      this.markerlng = dt.lng();
+  },
+  computed: {
+    getCoords() {
+      return  { lat: this.markerlat, lng: this.markerlng };
+    }
+  }
+
+}
+</script>
+```
 **App.vue**
 ```vue
 <template>
