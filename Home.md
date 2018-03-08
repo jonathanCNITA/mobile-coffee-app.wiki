@@ -78,7 +78,7 @@ export default {
       return  { lat: this.markerlat, lng: this.markerlng };
     }
   }
-
+ }
 }
 </script>
 ```
